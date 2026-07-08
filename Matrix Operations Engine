@@ -1,0 +1,135 @@
+#include <stdio.h>
+
+#define MAX 10
+
+void inputMatrix(int matrix[MAX][MAX], int r, int c) {
+    printf("Enter elements:\n");
+    for (int i = 0; i < r; i++) {
+        for (int j = 0; j < c; j++) {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+}
+
+void displayMatrix(int matrix[MAX][MAX], int r, int c) {
+    for (int i = 0; i < r; i++) {
+        for (int j = 0; j < c; j++) {
+            printf("%d ", matrix[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+void addMatrix(int A[MAX][MAX], int B[MAX][MAX], int r, int c) {
+    int result[MAX][MAX];
+    for (int i = 0; i < r; i++)
+        for (int j = 0; j < c; j++)
+            result[i][j] = A[i][j] + B[i][j];
+
+    printf("Result (Addition):\n");
+    displayMatrix(result, r, c);
+}
+
+void subtractMatrix(int A[MAX][MAX], int B[MAX][MAX], int r, int c) {
+    int result[MAX][MAX];
+    for (int i = 0; i < r; i++)
+        for (int j = 0; j < c; j++)
+            result[i][j] = A[i][j] - B[i][j];
+
+    printf("Result (Subtraction):\n");
+    displayMatrix(result, r, c);
+}
+
+void multiplyMatrix(int A[MAX][MAX], int B[MAX][MAX], int r1, int c1, int c2) {
+    int result[MAX][MAX] = {0};
+
+    for (int i = 0; i < r1; i++) {
+        for (int j = 0; j < c2; j++) {
+            for (int k = 0; k < c1; k++) {
+                result[i][j] += A[i][k] * B[k][j];
+            }
+        }
+    }
+
+    printf("Result (Multiplication):\n");
+    displayMatrix(result, r1, c2);
+}
+
+void transposeMatrix(int matrix[MAX][MAX], int r, int c) {
+    int trans[MAX][MAX];
+
+    for (int i = 0; i < r; i++)
+        for (int j = 0; j < c; j++)
+            trans[j][i] = matrix[i][j];
+
+    printf("Transpose:\n");
+    displayMatrix(trans, c, r);
+}
+
+int main() {
+    int A[MAX][MAX], B[MAX][MAX];
+    int r1, c1, r2, c2;
+    int choice;
+
+    while (1) {
+        printf("\n===== Matrix Operations Engine =====\n");
+        printf("1. Addition\n2. Subtraction\n3. Multiplication\n4. Transpose\n5. Exit\n");
+
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("Enter rows and cols: ");
+                scanf("%d %d", &r1, &c1);
+
+                inputMatrix(A, r1, c1);
+                inputMatrix(B, r1, c1);
+
+                addMatrix(A, B, r1, c1);
+                break;
+
+            case 2:
+                printf("Enter rows and cols: ");
+                scanf("%d %d", &r1, &c1);
+
+                inputMatrix(A, r1, c1);
+                inputMatrix(B, r1, c1);
+
+                subtractMatrix(A, B, r1, c1);
+                break;
+
+            case 3:
+                printf("Enter rows and cols of Matrix A: ");
+                scanf("%d %d", &r1, &c1);
+
+                printf("Enter rows and cols of Matrix B: ");
+                scanf("%d %d", &r2, &c2);
+
+                if (c1 != r2) {
+                    printf("Multiplication not possible!\n");
+                    break;
+                }
+
+                inputMatrix(A, r1, c1);
+                inputMatrix(B, r2, c2);
+
+                multiplyMatrix(A, B, r1, c1, c2);
+                break;
+
+            case 4:
+                printf("Enter rows and cols: ");
+                scanf("%d %d", &r1, &c1);
+
+                inputMatrix(A, r1, c1);
+                transposeMatrix(A, r1, c1);
+                break;
+
+            case 5:
+                return 0;
+
+            default:
+                printf("Invalid choice!\n");
+        }
+    }
+}
